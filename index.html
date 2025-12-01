@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Interview Questions - The Essential 50</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #16161f;
+            --bg-card-hover: #1c1c28;
+            --text-primary: #e8e8ed;
+            --text-secondary: #9898a8;
+            --text-muted: #5a5a6e;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-yellow: #f59e0b;
+            --accent-red: #ef4444;
+            --border-color: #2a2a3a;
+            --gradient-1: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            --gradient-2: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Animated background */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse 80% 50% at 20% -20%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at 80% 0%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse 50% 30% at 50% 100%, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 60px 0 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-title {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #a8a8b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 17px;
+            color: var(--text-secondary);
+            max-width: 680px;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .hero-description:last-of-type {
+            margin-bottom: 0;
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            display: flex;
+            gap: 24px;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 24px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .stat-icon {
+            font-size: 18px;
+        }
+
+        /* Search and filter */
+        .controls {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 280px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 16px 14px 46px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            transition: all 0.2s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            background: var(--bg-card);
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+
+        .filter-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 20px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-secondary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            background: var(--bg-card);
+            border-color: var(--accent-blue);
+            color: var(--text-primary);
+        }
+
+        /* Category filters */
+        .category-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .category-tag {
+            padding: 8px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .category-tag:hover,
+        .category-tag.active {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: white;
+        }
+
+        /* Question list */
+        .question-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-bottom: 80px;
+        }
+
+        .question-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .question-card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .question-number {
+            width: 44px;
+            height: 44px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .question-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .question-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+        }
+
+        .question-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .question-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .meta-tag {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            background: var(--bg-secondary);
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .meta-tag.category {
+            color: var(--accent-cyan);
+        }
+
+        .difficulty {
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .difficulty.easy {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+        }
+
+        .difficulty.medium {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-yellow);
+        }
+
+        .difficulty.hard {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--accent-red);
+        }
+
+        .topic-tags {
+            display: flex;
+            gap: 6px;
+        }
+
+        .topic-tag {
+            padding: 4px 10px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--accent-blue);
+        }
+
+        .arrow-icon {
+            color: var(--text-muted);
+            font-size: 20px;
+            transition: transform 0.2s ease;
+        }
+
+        .question-card:hover .arrow-icon {
+            transform: translateX(4px);
+            color: var(--accent-blue);
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            header {
+                padding: 40px 0 30px;
+            }
+
+            .stats-bar {
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+
+            .question-card {
+                padding: 16px;
+                gap: 14px;
+            }
+
+            .question-number {
+                width: 38px;
+                height: 38px;
+                font-size: 13px;
+            }
+
+            .question-meta {
+                gap: 8px;
+            }
+
+            .topic-tags {
+                display: none;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-card {
+            animation: fadeInUp 0.4s ease forwards;
+            opacity: 0;
+        }
+
+        .question-card:nth-child(1) { animation-delay: 0.05s; }
+        .question-card:nth-child(2) { animation-delay: 0.1s; }
+        .question-card:nth-child(3) { animation-delay: 0.15s; }
+        .question-card:nth-child(4) { animation-delay: 0.2s; }
+        .question-card:nth-child(5) { animation-delay: 0.25s; }
+        .question-card:nth-child(6) { animation-delay: 0.3s; }
+        .question-card:nth-child(7) { animation-delay: 0.35s; }
+        .question-card:nth-child(8) { animation-delay: 0.4s; }
+        .question-card:nth-child(9) { animation-delay: 0.45s; }
+        .question-card:nth-child(10) { animation-delay: 0.5s; }
+        .question-card:nth-child(n+11) { animation-delay: 0.55s; }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">🤖</div>
+                <span class="logo-text">LLM Interview Prep</span>
+            </div>
+            
+            <h1 class="hero-title">The Essential LLM 50</h1>
+            <p class="hero-description">
+                For Large Language Model (LLM) and AI/ML interview questions, we recommend working through the Essential 50, a curated list that covers fundamental concepts and cutting-edge techniques in the field.
+            </p>
+            <p class="hero-description">
+                Many candidates use this list as a guide, focusing on each topic to build deep understanding of transformers, training techniques, and deployment strategies.
+            </p>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-icon">📚</span>
+                <span>50 questions</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">⏱️</span>
+                <span>25 hours total</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">📊</span>
+                <span>6 categories</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Search within this list of questions" id="searchInput">
+            </div>
+            <button class="filter-btn">
+                <span>⚙️</span>
+                <span>Sort by</span>
+            </button>
+        </div>
+
+        <div class="category-filters">
+            <span class="category-tag active" data-category="all">All</span>
+            <span class="category-tag" data-category="fundamentals">Fundamentals</span>
+            <span class="category-tag" data-category="architecture">Architecture</span>
+            <span class="category-tag" data-category="training">Training</span>
+            <span class="category-tag" data-category="fine-tuning">Fine-tuning</span>
+            <span class="category-tag" data-category="deployment">Deployment</span>
+            <span class="category-tag" data-category="safety">Safety & Ethics</span>
+        </div>
+
+        <div class="question-list" id="questionList">
+            <!-- Questions will be inserted here by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                title: "What is a Transformer?",
+                desc: "Explain the transformer architecture and its key components including self-attention mechanism",
+                category: "Architecture",
+                difficulty: "Easy",
+                topics: ["Attention", "Architecture"]
+            },
+            {
+                id: 2,
+                title: "Self-Attention Mechanism",
+                desc: "Describe how self-attention works and compute Q, K, V matrices",
+                category: "Architecture",
+                difficulty: "Easy",
+                topics: ["Attention", "Math"]
+            },
+            {
+                id: 3,
+                title: "Positional Encoding",
+                desc: "Explain why positional encoding is needed and different approaches to implement it",
+                category: "Architecture",
+                difficulty: "Easy",
+                topics: ["Embeddings"]
+            },
+            {
+                id: 4,
+                title: "GPT vs BERT",
+                desc: "Compare and contrast GPT (decoder-only) and BERT (encoder-only) architectures",
+                category: "Architecture",
+                difficulty: "Easy",
+                topics: ["Models", "Comparison"]
+            },
+            {
+                id: 5,
+                title: "Tokenization Strategies",
+                desc: "Explain BPE, WordPiece, and SentencePiece tokenization methods",
+                category: "Fundamentals",
+                difficulty: "Easy",
+                topics: ["Preprocessing"]
+            },
+            {
+                id: 6,
+                title: "Temperature in Sampling",
+                desc: "What does temperature do during text generation and how does it affect output?",
+                category: "Fundamentals",
+                difficulty: "Easy",
+                topics: ["Inference", "Sampling"]
+            },
+            {
+                id: 7,
+                title: "Top-k and Top-p Sampling",
+                desc: "Explain nucleus sampling and top-k sampling strategies",
+                category: "Fundamentals",
+                difficulty: "Easy",
+                topics: ["Inference", "Sampling"]
+            },
+            {
+                id: 8,
+                title: "Perplexity Metric",
+                desc: "Define perplexity and explain how it's used to evaluate language models",
+                category: "Fundamentals",
+                difficulty: "Easy",
+                topics: ["Evaluation", "Metrics"]
+            },
+            {
+                id: 9,
+                title: "Cross-Entropy Loss",
+                desc: "Explain cross-entropy loss in the context of language model training",
+                category: "Training",
+                difficulty: "Easy",
+                topics: ["Loss", "Math"]
+            },
+            {
+                id: 10,
+                title: "Multi-Head Attention",
+                desc: "Why use multiple attention heads instead of a single head?",
+                category: "Architecture",
+                difficulty: "Medium",
+                topics: ["Attention", "Architecture"]
+            },
+            {
+                id: 11,
+                title: "Layer Normalization",
+                desc: "Explain layer normalization and why it's preferred over batch normalization in transformers",
+                category: "Architecture",
+                difficulty: "Medium",
+                topics: ["Normalization"]
+            },
+            {
+                id: 12,
+                title: "KV Cache",
+                desc: "What is KV caching and how does it speed up autoregressive generation?",
+                category: "Deployment",
+                difficulty: "Medium",
+                topics: ["Optimization", "Inference"]
+            },
+            {
+                id: 13,
+                title: "LoRA Fine-tuning",
+                desc: "Explain Low-Rank Adaptation and its advantages for fine-tuning large models",
+                category: "Fine-tuning",
+                difficulty: "Medium",
+                topics: ["PEFT", "Efficiency"]
+            },
+            {
+                id: 14,
+                title: "RLHF Training",
+                desc: "Describe the Reinforcement Learning from Human Feedback pipeline",
+                category: "Training",
+                difficulty: "Medium",
+                topics: ["Alignment", "RL"]
+            },
+            {
+                id: 15,
+                title: "Instruction Tuning",
+                desc: "What is instruction tuning and how does it improve model capabilities?",
+                category: "Fine-tuning",
+                difficulty: "Medium",
+                topics: ["Training", "Alignment"]
+            },
+            {
+                id: 16,
+                title: "Prompt Engineering",
+                desc: "Discuss effective prompt engineering techniques and few-shot learning",
+                category: "Fundamentals",
+                difficulty: "Easy",
+                topics: ["Prompting", "In-context"]
+            },
+            {
+                id: 17,
+                title: "Chain-of-Thought Prompting",
+                desc: "Explain CoT prompting and why it improves reasoning capabilities",
+                category: "Fundamentals",
+                difficulty: "Medium",
+                topics: ["Prompting", "Reasoning"]
+            },
+            {
+                id: 18,
+                title: "Retrieval Augmented Generation",
+                desc: "Describe RAG architecture and when to use it over fine-tuning",
+                category: "Deployment",
+                difficulty: "Medium",
+                topics: ["RAG", "Architecture"]
+            },
+            {
+                id: 19,
+                title: "Vector Databases",
+                desc: "Explain vector databases and their role in LLM applications",
+                category: "Deployment",
+                difficulty: "Medium",
+                topics: ["RAG", "Infrastructure"]
+            },
+            {
+                id: 20,
+                title: "Embedding Models",
+                desc: "How do text embedding models work and how are they trained?",
+                category: "Fundamentals",
+                difficulty: "Medium",
+                topics: ["Embeddings", "Similarity"]
+            },
+            {
+                id: 21,
+                title: "Quantization Techniques",
+                desc: "Explain INT8, INT4 quantization and their impact on model performance",
+                category: "Deployment",
+                difficulty: "Medium",
+                topics: ["Optimization", "Compression"]
+            },
+            {
+                id: 22,
+                title: "Flash Attention",
+                desc: "Describe Flash Attention and how it improves training efficiency",
+                category: "Training",
+                difficulty: "Hard",
+                topics: ["Optimization", "Memory"]
+            },
+            {
+                id: 23,
+                title: "Mixture of Experts",
+                desc: "Explain MoE architecture and its scaling advantages",
+                category: "Architecture",
+                difficulty: "Hard",
+                topics: ["Scaling", "Architecture"]
+            },
+            {
+                id: 24,
+                title: "Rotary Position Embeddings",
+                desc: "What is RoPE and why is it used in modern LLMs?",
+                category: "Architecture",
+                difficulty: "Hard",
+                topics: ["Embeddings", "Position"]
+            },
+            {
+                id: 25,
+                title: "Attention Sinks",
+                desc: "Explain the attention sink phenomenon and streaming LLM solutions",
+                category: "Architecture",
+                difficulty: "Hard",
+                topics: ["Attention", "Long-context"]
+            },
+            {
+                id: 26,
+                title: "Constitutional AI",
+                desc: "Describe Anthropic's Constitutional AI approach to alignment",
+                category: "Safety & Ethics",
+                difficulty: "Medium",
+                topics: ["Alignment", "Safety"]
+            },
+            {
+                id: 27,
+                title: "DPO vs PPO",
+                desc: "Compare Direct Preference Optimization with PPO for alignment",
+                category: "Training",
+                difficulty: "Hard",
+                topics: ["Alignment", "RL"]
+            },
+            {
+                id: 28,
+                title: "Hallucination Mitigation",
+                desc: "Discuss strategies to reduce hallucinations in LLM outputs",
+                category: "Safety & Ethics",
+                difficulty: "Medium",
+                topics: ["Reliability", "Safety"]
+            },
+            {
+                id: 29,
+                title: "Model Distillation",
+                desc: "Explain knowledge distillation for creating smaller, efficient models",
+                category: "Training",
+                difficulty: "Medium",
+                topics: ["Compression", "Efficiency"]
+            },
+            {
+                id: 30,
+                title: "Speculative Decoding",
+                desc: "How does speculative decoding speed up inference?",
+                category: "Deployment",
+                difficulty: "Hard",
+                topics: ["Inference", "Optimization"]
+            },
+            {
+                id: 31,
+                title: "Gradient Checkpointing",
+                desc: "Explain gradient checkpointing and memory-compute tradeoffs",
+                category: "Training",
+                difficulty: "Medium",
+                topics: ["Memory", "Training"]
+            },
+            {
+                id: 32,
+                title: "Model Parallelism",
+                desc: "Compare tensor parallelism, pipeline parallelism, and data parallelism",
+                category: "Training",
+                difficulty: "Hard",
+                topics: ["Distributed", "Scaling"]
+            },
+            {
+                id: 33,
+                title: "Zero Redundancy Optimizer",
+                desc: "Explain DeepSpeed ZeRO and its memory optimization stages",
+                category: "Training",
+                difficulty: "Hard",
+                topics: ["Distributed", "Memory"]
+            },
+            {
+                id: 34,
+                title: "Scaling Laws",
+                desc: "Discuss Chinchilla scaling laws and compute-optimal training",
+                category: "Training",
+                difficulty: "Medium",
+                topics: ["Scaling", "Theory"]
+            },
+            {
+                id: 35,
+                title: "Emergent Abilities",
+                desc: "What are emergent abilities in LLMs and when do they appear?",
+                category: "Fundamentals",
+                difficulty: "Medium",
+                topics: ["Scaling", "Capabilities"]
+            },
+            {
+                id: 36,
+                title: "In-Context Learning",
+                desc: "How does in-context learning work without weight updates?",
+                category: "Fundamentals",
+                difficulty: "Hard",
+                topics: ["Learning", "Theory"]
+            },
+            {
+                id: 37,
+                title: "Prompt Injection Attacks",
+                desc: "Describe prompt injection vulnerabilities and defense strategies",
+                category: "Safety & Ethics",
+                difficulty: "Medium",
+                topics: ["Security", "Safety"]
+            },
+            {
+                id: 38,
+                title: "Red Teaming LLMs",
+                desc: "Explain red teaming approaches for evaluating LLM safety",
+                category: "Safety & Ethics",
+                difficulty: "Medium",
+                topics: ["Evaluation", "Safety"]
+            },
+            {
+                id: 39,
+                title: "QLoRA",
+                desc: "Explain Quantized LoRA and its efficiency benefits",
+                category: "Fine-tuning",
+                difficulty: "Medium",
+                topics: ["PEFT", "Quantization"]
+            },
+            {
+                id: 40,
+                title: "Prefix Tuning",
+                desc: "Compare prefix tuning with other parameter-efficient methods",
+                category: "Fine-tuning",
+                difficulty: "Medium",
+                topics: ["PEFT", "Soft Prompts"]
+            },
+            {
+                id: 41,
+                title: "Adapter Layers",
+                desc: "Explain adapter-based fine-tuning architecture",
+                category: "Fine-tuning",
+                difficulty: "Medium",
+                topics: ["PEFT", "Architecture"]
+            },
+            {
+                id: 42,
+                title: "Beam Search vs Sampling",
+                desc: "Compare deterministic and stochastic decoding strategies",
+                category: "Fundamentals",
+                difficulty: "Easy",
+                topics: ["Inference", "Decoding"]
+            },
+            {
+                id: 43,
+                title: "Contrastive Learning",
+                desc: "Explain contrastive learning for training embedding models",
+                category: "Training",
+                difficulty: "Medium",
+                topics: ["Embeddings", "Training"]
+            },
+            {
+                id: 44,
+                title: "Long Context Windows",
+                desc: "Discuss techniques for extending context length in transformers",
+                category: "Architecture",
+                difficulty: "Hard",
+                topics: ["Context", "Scaling"]
+            },
+            {
+                id: 45,
+                title: "Multimodal LLMs",
+                desc: "Explain architectures for vision-language models like GPT-4V",
+                category: "Architecture",
+                difficulty: "Hard",
+                topics: ["Multimodal", "Vision"]
+            },
+            {
+                id: 46,
+                title: "Tool Use and Function Calling",
+                desc: "How do LLMs learn to use external tools and APIs?",
+                category: "Deployment",
+                difficulty: "Medium",
+                topics: ["Agents", "Integration"]
+            },
+            {
+                id: 47,
+                title: "LLM Agents",
+                desc: "Describe agent architectures like ReAct and their components",
+                category: "Deployment",
+                difficulty: "Medium",
+                topics: ["Agents", "Reasoning"]
+            },
+            {
+                id: 48,
+                title: "Evaluation Benchmarks",
+                desc: "Discuss common LLM benchmarks: MMLU, HellaSwag, HumanEval",
+                category: "Fundamentals",
+                difficulty: "Easy",
+                topics: ["Evaluation", "Metrics"]
+            },
+            {
+                id: 49,
+                title: "Catastrophic Forgetting",
+                desc: "Explain catastrophic forgetting and continual learning strategies",
+                category: "Training",
+                difficulty: "Medium",
+                topics: ["Training", "Memory"]
+            },
+            {
+                id: 50,
+                title: "Inference Optimization",
+                desc: "Compare vLLM, TensorRT-LLM, and other inference frameworks",
+                category: "Deployment",
+                difficulty: "Hard",
+                topics: ["Infrastructure", "Optimization"]
+            }
+        ];
+
+        function renderQuestions(filteredQuestions) {
+            const container = document.getElementById('questionList');
+            container.innerHTML = filteredQuestions.map((q, index) => `
+                <a href="#" class="question-card" style="animation-delay: ${Math.min(index * 0.05, 0.5)}s">
+                    <div class="question-number">${q.id}</div>
+                    <div class="question-content">
+                        <div class="question-title">${q.title}</div>
+                        <div class="question-desc">${q.desc}</div>
+                        <div class="question-meta">
+                            <span class="meta-tag category">🏷️ ${q.category}</span>
+                            <span class="difficulty ${q.difficulty.toLowerCase()}">${q.difficulty}</span>
+                            <div class="topic-tags">
+                                ${q.topics.map(t => `<span class="topic-tag">${t}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <span class="arrow-icon">→</span>
+                </a>
+            `).join('');
+        }
+
+        // Initial render
+        renderQuestions(questions);
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filtered = questions.filter(q => 
+                q.title.toLowerCase().includes(searchTerm) ||
+                q.desc.toLowerCase().includes(searchTerm) ||
+                q.category.toLowerCase().includes(searchTerm) ||
+                q.topics.some(t => t.toLowerCase().includes(searchTerm))
+            );
+            renderQuestions(filtered);
+        });
+
+        // Category filter functionality
+        document.querySelectorAll('.category-tag').forEach(tag => {
+            tag.addEventListener('click', () => {
+                document.querySelectorAll('.category-tag').forEach(t => t.classList.remove('active'));
+                tag.classList.add('active');
+                
+                const category = tag.dataset.category;
+                if (category === 'all') {
+                    renderQuestions(questions);
+                } else {
+                    const filtered = questions.filter(q => 
+                        q.category.toLowerCase().replace(' & ', '-').replace(' ', '-') === category
+                    );
+                    renderQuestions(filtered);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
